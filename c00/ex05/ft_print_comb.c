@@ -1,29 +1,53 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_is_nevative.c                                   :+:      :+:    :+:   */
+/*   ft_print_comb.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pmorello@student.42barcelona.com           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/07 12:30:57 by pmorello          #+#    #+#             */
-/*   Updated: 2026/08/07 12:33:19 by pmorello         ###   ########.fr       */
+/*   Created: 2026/09/14 12:10:35 by pmorello          #+#    #+#             */
+/*   Updated: 2026/09/14 12:21:07 by pmorello         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 
-void	ft_is_negative(int n)
+void	ft_putchar(char c)
 {
-	if (n < 0)
-		write(1, "N", 1);
-	else
-		write(1, "P", 1);
+	write(1, &c, 1);
+}
+
+void	ft_print_comb(void)
+{
+	char	d1;
+	char	d2;
+	char	d3;
+
+	d1 = '0';
+	while (d1 <= '7')
+	{
+		d2 = d1 + 1;
+		while (d2 <= '8')
+		{
+			d3 = d2 + 1;
+			while (d3 <= '9')
+			{
+				ft_putchar(d1);
+				ft_putchar(d2);
+				ft_putchar(d3);
+				ft_putchar(',');
+				ft_putchar(' ');
+				d3++;
+			}
+			d2++;
+		}
+		d1++;
+	}
 }
 
 /*
 int main()
 {
-	ft_is_negative(42);
-	write(1, "\n", 1);
+	ft_print_comb();
 	return (0);
-}*/
+}/*
